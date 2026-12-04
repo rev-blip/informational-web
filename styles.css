@@ -32,8 +32,24 @@ strong{color:#fff}
 .nav{max-width:1100px;margin:auto;padding:.8rem 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between}
 .brand{font-family:var(--display);font-size:1.3rem;letter-spacing:0;color:var(--accent-bright);text-decoration:none}
 .nav ul{list-style:none;display:flex;gap:1.25rem;margin:0;padding:0;flex-wrap:wrap}
-.nav a{font-family:var(--display);font-size:1.05rem;letter-spacing:0;color:var(--text);text-decoration:none;padding:.25rem 0;border-bottom:2px solid transparent}
-.nav a:hover,.nav a[aria-current="page"]{color:var(--accent-bright);border-bottom-color:var(--accent)}
+
+.nav a{
+  display:inline-block;   /* needed so transform works on links */
+  font-family:var(--display);font-size:1.05rem;letter-spacing:0;
+  color:var(--text);text-decoration:none;padding:.25rem 0;
+  border-bottom:2px solid transparent;
+  transition:transform .3s ease, color .3s ease, border-bottom-color .3s ease;
+}
+
+.nav a:hover,.nav a[aria-current="page"]{
+  color:red;
+  border-bottom-color:var(--accent);
+}
+
+.nav a:hover{
+  transform:translateY(-3px) scale(1.08);   /* the pop-up */
+}
+
 .brand:hover{color:#fff}
 
 /* Layout */
